@@ -1,0 +1,69 @@
+.principles-section {
+  padding: 70px 0;
+  background: #f9fafb;
+}
+
+.principles-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.principles-subtitle {
+  text-align: center;
+  color: #475569;
+  max-width: 560px;
+  margin: 10px auto 40px;
+}
+
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 26px;
+}
+
+.principle-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 28px;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.principle-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.pillar-icon {
+  font-size: 2.4rem;
+  margin-bottom: 12px;
+}
+
+.principle-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+
+.principle-card p {
+  color: #475569;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* responsive */
+@media (max-width: 950px){
+  .principles-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px){
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
+}

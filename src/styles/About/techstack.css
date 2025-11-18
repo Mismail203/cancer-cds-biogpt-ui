@@ -1,0 +1,64 @@
+.tech-section {
+  padding: 70px 0;
+  background: #ffffff;
+}
+
+.tech-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-align: left;
+}
+
+.tech-subtitle {
+  margin-top: 8px;
+  margin-bottom: 32px;
+  max-width: 680px;
+  color: #475569;
+  font-size: 0.98rem;
+}
+
+.tech-layer {
+  background: #f8fafc;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  padding: 24px 22px;
+  margin-bottom: 22px;
+}
+
+.tech-layer h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.tech-layer p {
+  font-size: 0.96rem;
+  color: #4b5563;
+  margin-bottom: 12px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tech-tags span {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  font-size: 0.86rem;
+  color: #374151;
+  font-weight: 600;
+}
+
+/* responsive */
+@media (max-width: 640px) {
+  .tech-tags {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

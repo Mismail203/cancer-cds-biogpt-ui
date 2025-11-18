@@ -1,0 +1,196 @@
+/* ensure no stray gaps */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+}
+
+/* hero is a pure image sitting under a sticky header */
+.hero-banner {
+    position: relative;
+    margin-top: calc(-1 * var(--header-h));
+    /* pull under header */
+    padding-top: var(--header-h);
+    /* keep layout flow */
+    height: 100vh;
+    height: 100dvh;
+    /* modern browsers */
+    overflow: clip;
+}
+
+.hero-media {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center right 10%;
+    /* desktop focus */
+    display: block;
+}
+
+/* mobile: real viewport height + better crop */
+@media (max-width: 900px) {
+    :root {
+        --header-h-compact: 150px;
+    }
+
+    .site-header.compact {
+        height: 85px;
+    }
+
+    .hero-banner {
+        height: 100svh;
+        /* iOS Safari fix */
+        height: 100dvh;
+        margin-top: calc(-1 * var(--header-h-compact));
+        padding-top: var(--header-h-compact);
+    }
+
+    .hero-img {
+        object-position: center 35%;
+        /* keep DNA circle in view */
+    }
+}
+
+/* ------------------------------------------
+   HERO LAYOUT (image + right text)
+------------------------------------------- */
+
+.hero-content {
+    /* position: relative; */
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    z-index: 2;
+    padding-inline: clamp(20px, 4vw, 80px);
+}
+
+/* RIGHT TEXT BOX */
+.hero-text {
+    color: #0f172a;
+    text-align: left;
+    padding-left: 40px;
+    animation: fadeInUp .8s ease forwards;
+    max-width: 560px;
+}
+
+.hero-text h1 {
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 14px;
+}
+
+.hero-text .highlight {
+    color: var(--brand);
+}
+
+.hero-text p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: #334155;
+    margin-bottom: 28px;
+}
+
+/* Action buttons */
+.hero-actions {
+    display: flex;
+    gap: 14px;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.hero-btn-primary {
+    background: linear-gradient(135deg, var(--brand), var(--brand2));
+    color: #fff;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, .18);
+}
+
+.hero-btn-ghost {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    color: #0f172a;
+}
+
+/* -------------------
+   MOBILE
+-------------------- */
+@media (max-width: 900px) {
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        /* stack */
+        padding-inline: 20px;
+        text-align: center;
+        margin-top: -100px;
+    }
+
+    .hero-text {
+        padding: 0;
+        text-align: center;
+        position: relative;
+        margin-top: 20px;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-img {
+        object-position: center 35%;
+    }
+}
+
+/* Smooth fade animation */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE — Add dark gradient shadow on image */
+@media (max-width: 900px) {
+    .hero-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgb(190 156 156 / 35%), rgb(0 0 0 / 55%), rgb(126 97 97 / 65%));
+        z-index: 1;
+        height: 380px;
+        margin-top: 150px;
+    }
+
+    /* make sure text goes above shadow */
+    .hero-text {
+        position: relative;
+        z-index: 2;
+        color: white;
+        /* becomes readable over shadow */
+    }
+
+    .hero-text p {
+        color: #f1f5f9;
+    }
+}

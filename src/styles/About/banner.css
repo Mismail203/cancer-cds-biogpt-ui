@@ -1,0 +1,84 @@
+/* ===== Banner Section ===== */
+.about-banner {
+  height: 320px;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  border-radius: 0;
+  position: relative;
+}
+
+/* CONTENT INSIDE BANNER */
+.about-banner-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff;
+}
+
+.about-banner-content h1 {
+  font-size: 2.6rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.about-banner-content p {
+  font-size: 1.1rem;
+  opacity: 0.95;
+}
+
+/* ===== Content Section ===== */
+.about-section {
+  padding: 60px 0;
+}
+
+.about-section h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 10px;
+  margin-top: 38px;
+}
+
+.about-section p {
+  font-size: 1rem;
+  color: #475569;
+  line-height: 1.65;
+  max-width: 800px;
+}
+
+/* ===== MOBILE FIX ===== */
+@media (max-width: 900px) {
+  .about-banner {
+    height: 260px;
+    background-position: center 30%; /* move focus slightly down */
+    /* width: 255%; */
+  }
+
+  .about-banner-content h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-banner {
+    height: 220px;
+    background-position: center 35%; /* best crop for small phones */
+  }
+
+  .about-banner-content h1 {
+    font-size: 1.7rem;
+  }
+
+  .about-banner-content p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .about-banner {
+    height: 200px;
+    background-position: center 38%;
+    background-size: cover;
+  }
+}

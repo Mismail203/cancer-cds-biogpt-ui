@@ -1,0 +1,44 @@
+.mission-section {
+  padding: 70px 0;
+  background: #ffffff;
+}
+
+.mission-container {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.mission-block {
+  margin-bottom: 50px;     /* spacing between each block */
+}
+
+.mission-title {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.mission-text {
+  font-size: 1.07rem;
+  color: #475569;
+  line-height: 1.75;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: all 0.7s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 700px) {
+  .mission-title { font-size: 1.6rem; }
+  .mission-text { font-size: 1rem; }
+  .mission-block { margin-bottom: 40px; }
+}
